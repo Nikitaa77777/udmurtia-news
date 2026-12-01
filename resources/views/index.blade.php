@@ -15,6 +15,7 @@
                     <div class="card-body">
                         <h5 class="card-title">{{ $item->title }}</h5>
                         <p class="card-text">{{ Str::limit($item->text, 100) }}</p>
+                        <a href="{{ url('/news/' . $item->id) }}" class="btn btn-primary">Читать далее</a>
                     </div>
                 </div>
             </div>

@@ -20,6 +20,7 @@ Auth::routes();
 
 
 Route::get('/', [PublicNewsController::class, 'index']);
+Route::get('/news/{id}', [PublicNewsController::class, 'show']);
 Route::view('/about', 'about');
 Route::view('/contacts', 'contacts');
 Route::get('/categories', function () {
