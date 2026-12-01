@@ -18,7 +18,6 @@
 
     <!-- Styles -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-
     <style>
         .navbar-brand img {
             height: 40px;
@@ -36,6 +35,28 @@
             align-items: center;
         }
         .accent { color: #e31e24; }
+        .news-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .news-card .card-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .news-card .card-text {
+            flex-grow: 1;
+        }
+        .news-card .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
     </style>
 </head>
 <body>

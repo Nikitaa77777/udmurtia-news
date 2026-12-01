@@ -3,7 +3,7 @@
 @section('title', $news->title . ' - Новости Удмуртии')
 
 @section('content')
-    <a href="{{ url('/') }}" class="btn btn-outline-dark mb-4">&larr; Назад к новостям</a>
+    <a href="{{ url('/') }}" class="btn btn-outline-dark mb-4"> Назад к новостям</a>
 
     <article class="card shadow-sm">
         @if($news->image)
