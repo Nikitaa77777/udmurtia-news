@@ -30,15 +30,15 @@
                     <form>
                         <div class="mb-3">
                             <label class="form-label">Ваше имя</label>
-                            <input type="text" class="form-control" placeholder="Иван Иванов">
+                            <input type="text" class="form-control">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="email" class="form-control" placeholder="example@mail.ru">
+                            <input type="email" class="form-control">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Сообщение</label>
-                            <textarea class="form-control" rows="4" placeholder="Ваше сообщение..."></textarea>
+                            <textarea class="form-control" rows="4"></textarea>
                         </div>
                         <button type="button" class="btn btn-primary">Отправить</button>
                     </form>

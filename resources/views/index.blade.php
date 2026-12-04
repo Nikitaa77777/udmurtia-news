@@ -1,7 +1,52 @@
 @extends('layouts.app')
+
 @section('title', 'Главная - Новости Удмуртии')
+
 @section('content')
+    <style>
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 12px;
+            padding: 18px 28px;
+            bottom: 30px;
+            left: 8%;
+            right: 8%;
+        }
+    </style>
+
+    @if($sliderNews->count() > 0)
+        <div id="newsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @foreach($sliderNews as $index => $item)
+                    <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="{{ $index }}"
+                            class="{{ $index === 0 ? 'active' : '' }}" aria-current="true" aria-label="Slide {{ $index + 1 }}"></button>
+                @endforeach
+            </div>
+            <div class="carousel-inner">
+                @foreach($sliderNews as $index => $item)
+                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                        <img src="{{ asset('public/img/' . $item->image) }}" class="d-block w-100" alt="{{ $item->title }}" style="height: 450px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>{{ $item->title }}</h5>
+                            <p>{{ Str::limit($item->text, 120) }}</p>
+                            <a href="{{ url('/news/' . $item->id) }}" class="btn btn-danger">Читать далее</a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Предыдущий</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+    @endif
+
     <h1 class="mb-4">Последние новости Удмуртии</h1>
+
     <form method="GET" action="{{ url('/') }}" class="row g-2 mb-4">
         <div class="col-md-4">
             <select name="category_id" class="form-select" onchange="this.form.submit()">
@@ -30,6 +75,7 @@
             @endif
         </div>
     </form>
+
     <div class="row">
         @forelse($news as $item)
             <div class="col-md-4 mb-4">
@@ -50,6 +96,7 @@
             </div>
         @endforelse
     </div>
+
     <div class="d-flex justify-content-center mt-4">
         {{ $news->links('pagination::bootstrap-4') }}
     </div>
