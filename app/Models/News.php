@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\District;
 
 class News extends Model
 {
@@ -13,5 +14,9 @@ class News extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+    public function district()
+    {
+        return $this->belongsTo(District::class);
     }
 }
