@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicNewsController;
 use App\Http\Controllers\AdminController;
 use App\Models\Category;
+use App\Http\Controllers\DistrictController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,7 +27,10 @@ Route::view('/contacts', 'contacts');
 Route::get('/categories', function () {
     $categories = Category::withCount('news')->get();
     return view('categories', compact('categories'));
+
 });
+Route::get('/districts', [DistrictController::class, 'index']);
+Route::get('/district/{id}', [DistrictController::class, 'show']);
 // Админ-панель
 Route::get('/admin', [AdminController::class, 'index']);
 Route::get('/admin/news', [AdminController::class, 'newsIndex']);

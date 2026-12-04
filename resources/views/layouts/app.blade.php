@@ -75,6 +75,7 @@
                 <!-- Left Side Of Navbar -->
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{{ url('/categories') }}">Категории</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/districts') }}">Новости по районам</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">О нас</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/contacts') }}">Контакты</a></li>
                 </ul>
