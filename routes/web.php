@@ -9,6 +9,7 @@ use App\Models\District;
 use App\Models\User;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\LkController;
 
 /*
 |--------------------------------------------------------------------------
@@ -73,4 +74,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     })->name('users.index');
 
     Route::delete('/users/{id}', function ($id) { return back(); })->name('users.destroy');
+});
+
+// Личный кабинет
+Route::middleware('auth')->prefix('lk')->name('lk.')->group(function () {
+    Route::get('/', [LkController::class, 'index'])->name('index');
+    Route::post('/', [LkController::class, 'store'])->name('store');
+    Route::delete('/{id}', [LkController::class, 'destroy'])->name('destroy');
 });
