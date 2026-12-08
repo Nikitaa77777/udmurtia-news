@@ -5,6 +5,7 @@ use App\Http\Controllers\PublicNewsController;
 use App\Http\Controllers\AdminController;
 use App\Models\Category;
 use App\Http\Controllers\DistrictController;
+use App\Http\Controllers\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,8 @@ Route::get('/categories', function () {
 });
 Route::get('/districts', [DistrictController::class, 'index']);
 Route::get('/district/{id}', [DistrictController::class, 'show']);
+Route::get('/contacts', [ContactController::class, 'index']);
+Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
 // Админ-панель
 Route::get('/admin', [AdminController::class, 'index']);
 Route::get('/admin/news', [AdminController::class, 'newsIndex']);
