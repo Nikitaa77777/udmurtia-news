@@ -4,7 +4,6 @@
 
 @section('content')
     <h1 class="mb-4" style="font-weight: 800;">Админ-панель</h1>
-
     <div class="row g-4 mb-4">
         <div class="col-md-4">
             <div class="card shadow-sm text-center p-4">
@@ -27,7 +26,8 @@
     </div>
 
     <div>
-        <a href="{{ url('/admin/news') }}" class="btn btn-primary me-2">Все новости</a>
-        <a href="{{ url('/admin/news/create') }}" class="btn btn-outline-dark">+ Добавить новость</a>
+        <a href="{{ route('admin.news.index') }}" class="btn btn-primary me-2">Все новости</a>
+        <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-dark me-2">Категории</a>
+        <a href="{{ route('admin.users.index') }}" class="btn btn-outline-dark">Пользователи</a>
     </div>
 @endsection
