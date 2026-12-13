@@ -26,7 +26,7 @@ Auth::routes();
 
 
 Route::get('/', [PublicNewsController::class, 'index']);
-Route::get('/news/{id}', [PublicNewsController::class, 'show']);
+Route::get('/news/{id}', [App\Http\Controllers\NewsInteractionController::class, 'show']);
 Route::view('/about', 'about');
 Route::get('/contacts', [ContactController::class, 'index']);
 Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
@@ -82,3 +82,11 @@ Route::middleware('auth')->prefix('lk')->name('lk.')->group(function () {
     Route::post('/', [LkController::class, 'store'])->name('store');
     Route::delete('/{id}', [LkController::class, 'destroy'])->name('destroy');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::post('/news/{id}/like', [App\Http\Controllers\NewsInteractionController::class, 'toggleLike'])->name('news.like');
+    Route::post('/news/{id}/comment', [App\Http\Controllers\NewsInteractionController::class, 'addComment'])->name('news.comment');
+    Route::delete('/comment/{id}', [App\Http\Controllers\NewsInteractionController::class, 'deleteComment'])->name('comment.delete');
+});
+
+
