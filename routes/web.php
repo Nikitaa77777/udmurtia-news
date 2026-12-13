@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LkController;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,8 +22,6 @@ use App\Http\Controllers\LkController;
 */
 
 Auth::routes();
-
-
 Route::get('/', [PublicNewsController::class, 'index']);
 Route::get('/news/{id}', [App\Http\Controllers\NewsInteractionController::class, 'show']);
 Route::view('/about', 'about');
@@ -39,54 +36,28 @@ Route::get('/district/{id}', [DistrictController::class, 'show']);
 
 // Админ-панель
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-
-    Route::get('/', function () {
-        return view('admin', [
-            'totalNews' => News::count(),
-            'publishedNews' => News::where('is_published', true)->count(),
-            'draftNews' => News::where('is_published', false)->count(),
-        ]);
-    })->name('dashboard');
-
-    Route::get('/news', function () {
-        $news = News::with('category', 'district')->orderBy('id', 'desc')->get();
-        $categories = Category::all();
-        $districts = District::all();
-        return view('admin_news', compact('news', 'categories', 'districts'));
-    })->name('news.index');
-
-    Route::post('/news', function () { return back(); })->name('news.store');
-    Route::put('/news/{id}', function ($id) { return back(); })->name('news.update');
-    Route::delete('/news/{id}', function ($id) { return back(); })->name('news.destroy');
-
-    Route::get('/categories', function () {
-        $categories = Category::withCount('news')->get();
-        return view('admin_categories', compact('categories'));
-    })->name('categories.index');
-
-    Route::post('/categories', function () { return back(); })->name('categories.store');
-    Route::put('/categories/{id}', function ($id) { return back(); })->name('categories.update');
-    Route::delete('/categories/{id}', function ($id) { return back(); })->name('categories.destroy');
-
-    Route::get('/users', function () {
-        $users = User::orderBy('id')->get();
-        return view('admin_users', compact('users'));
-    })->name('users.index');
-
-    Route::delete('/users/{id}', function ($id) { return back(); })->name('users.destroy');
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+    Route::get('/news', [AdminController::class, 'news'])->name('news.index');
+    Route::post('/news', [AdminController::class, 'storeNews'])->name('news.store');
+    Route::put('/news/{id}', [AdminController::class, 'updateNews'])->name('news.update');
+    Route::delete('/news/{id}', [AdminController::class, 'destroyNews'])->name('news.destroy');
+    Route::get('/categories', [AdminController::class, 'categories'])->name('categories.index');
+    Route::post('/categories', [AdminController::class, 'storeCategory'])->name('categories.store');
+    Route::put('/categories/{id}', [AdminController::class, 'updateCategory'])->name('categories.update');
+    Route::delete('/categories/{id}', [AdminController::class, 'destroyCategory'])->name('categories.destroy');
+    Route::get('/users', [AdminController::class, 'users'])->name('users.index');
+    Route::delete('/users/{id}', [AdminController::class, 'destroyUser'])->name('users.destroy');
+    Route::delete('/comment/{id}', [AdminController::class, 'destroyComment'])->name('comment.destroy');
+    Route::put('/users/{id}', [AdminController::class, 'updateUser'])->name('users.update');
 });
-
 // Личный кабинет
 Route::middleware('auth')->prefix('lk')->name('lk.')->group(function () {
     Route::get('/', [LkController::class, 'index'])->name('index');
     Route::post('/', [LkController::class, 'store'])->name('store');
     Route::delete('/{id}', [LkController::class, 'destroy'])->name('destroy');
 });
-
 Route::middleware('auth')->group(function () {
     Route::post('/news/{id}/like', [App\Http\Controllers\NewsInteractionController::class, 'toggleLike'])->name('news.like');
     Route::post('/news/{id}/comment', [App\Http\Controllers\NewsInteractionController::class, 'addComment'])->name('news.comment');
     Route::delete('/comment/{id}', [App\Http\Controllers\NewsInteractionController::class, 'deleteComment'])->name('comment.delete');
 });
-
-
