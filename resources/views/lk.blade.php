@@ -31,11 +31,12 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-8">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold mb-0">Мои публикации</h5>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createNewsModal">
-                    + Опубликовать новость
+                    Опубликовать новость
                 </button>
             </div>
 
@@ -51,12 +52,93 @@
                                 <p class="card-text small text-muted">{{ Str::limit($item->text, 80) }}</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <small class="text-muted">{{ $item->created_at->format('d.m.Y') }}</small>
-                                    <form action="{{ route('lk.destroy', $item->id) }}" method="POST"
-                                          onsubmit="return confirm('Удалить эту новость?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
-                                    </form>
+                                    <div>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editNews{{ $item->id }}">
+                                            Изменить
+                                        </button>
+                                        <form action="{{ route('lk.destroy', $item->id) }}" method="POST" class="d-inline"
+                                              onsubmit="return confirm('Удалить эту новость?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal fade" id="editNews{{ $item->id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title fw-bold">Редактировать новость #{{ $item->id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @if($errors->any())
+                                            <div class="alert alert-danger">
+                                                <ul class="mb-0">
+                                                    @foreach($errors->all() as $error)
+                                                        <li>{{ $error }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        @endif
+
+                                        <form method="POST" action="{{ route('lk.update', $item->id) }}" enctype="multipart/form-data">
+                                            @csrf
+                                            @method('PUT')
+
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold">Заголовок</label>
+                                                <input type="text" name="title" class="form-control" value="{{ $item->title }}" required>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label fw-bold">Категория</label>
+                                                    <select name="category_id" class="form-select" required>
+                                                        @foreach(\App\Models\Category::all() as $cat)
+                                                            <option value="{{ $cat->id }}" {{ $item->category_id == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label fw-bold">Район (необязательно)</label>
+                                                    <select name="district_id" class="form-select">
+                                                        <option value="">— Не указан —</option>
+                                                        @foreach(\App\Models\District::all() as $district)
+                                                            <option value="{{ $district->id }}" {{ $item->district_id == $district->id ? 'selected' : '' }}>{{ $district->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold">Текст новости</label>
+                                                <textarea name="text" class="form-control" rows="5" required>{{ $item->text }}</textarea>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold">Текущая картинка</label>
+                                                @if($item->image)
+                                                    <div><img src="{{ asset('public/img/' . $item->image) }}" alt="" style="max-height: 120px; border-radius: 8px;"></div>
+                                                @else
+                                                    <p class="text-muted mb-0">Картинки нет.</p>
+                                                @endif
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label fw-bold">Заменить картинку (необязательно)</label>
+                                                <input type="file" name="image" class="form-control" accept="image/*">
+                                            </div>
+
+                                            <div class="modal-footer px-0 pb-0">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                                                <button type="submit" class="btn btn-primary">Обновить</button>
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -69,6 +151,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" id="createNewsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -92,7 +175,7 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Заголовок</label>
-                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" required>
+                            <input type="text" name="title" class="form-control" value="{{ old('title') }}" required>
                         </div>
 
                         <div class="row">
@@ -107,7 +190,7 @@
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-bold">Район (необязательно)</label>
                                 <select name="district_id" class="form-select">
-                                    <option value="">Не указан</option>
+                                    <option value="">— Не указан —</option>
                                     @foreach(\App\Models\District::all() as $district)
                                         <option value="{{ $district->id }}" {{ old('district_id') == $district->id ? 'selected' : '' }}>{{ $district->name }}</option>
                                     @endforeach
@@ -117,11 +200,11 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Текст новости</label>
-                            <textarea name="text" class="form-control @error('text') is-invalid @enderror" rows="5" required>{{ old('text') }}</textarea>
+                            <textarea name="text" class="form-control" rows="5" required>{{ old('text') }}</textarea>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Картинка</label>
+                            <label class="form-label fw-bold">Картинка (необязательно)</label>
                             <input type="file" name="image" class="form-control" accept="image/*">
                         </div>
 

@@ -45,6 +45,35 @@ class LkController extends Controller
 
         return back()->with('success', 'Новость успешно опубликована!');
     }
+
+    public function update(Request $request, $id)
+    {
+        $news = News::where('id', $id)->where('user_id', auth()->id())->firstOrFail();
+        $request->validate([
+            'title'       => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'text'        => 'required|string|min:10',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+        if ($request->hasFile('image')) {
+            if ($news->image) {
+                $old = public_path('img/' . $news->image);
+                if (file_exists($old)) {
+                    unlink($old);
+                }
+            }
+            $news->image = time() . '_' . $request->file('image')->getClientOriginalName();
+            $request->file('image')->move(public_path('img'), $news->image);
+        }
+
+        $news->title       = $request->title;
+        $news->text        = $request->text;
+        $news->category_id = $request->category_id;
+        $news->district_id = $request->input('district_id') ?: null;
+        $news->save();
+
+        return back()->with('success');
+    }
     public function destroy($id)
     {
         $news = News::where('id', $id)->where('user_id', auth()->id())->firstOrFail();
@@ -58,6 +87,6 @@ class LkController extends Controller
 
         $news->delete();
 
-        return back()->with('success', 'Новость удалена.');
+        return back()->with('success');
     }
 }
