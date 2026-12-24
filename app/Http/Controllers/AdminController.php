@@ -22,7 +22,7 @@ class AdminController extends Controller
 
     public function news()
     {
-        $news = News::with('category', 'district', 'user')->orderBy('id', 'desc')->get();
+        $news = News::with('category', 'district', 'user')->orderBy('id', 'desc')->paginate(10);
         $categories = Category::all();
         $districts = District::all();
         return view('admin_news', compact('news', 'categories', 'districts'));
@@ -106,7 +106,7 @@ class AdminController extends Controller
 
     public function categories()
     {
-        $categories = Category::withCount('news')->get();
+        $categories = Category::withCount('news')->paginate(15);
         return view('admin_categories', compact('categories'));
     }
 
@@ -134,7 +134,7 @@ class AdminController extends Controller
 
     public function users()
     {
-        $users = User::withCount('comments')->with('comments.user')->orderBy('id')->get();
+        $users = User::withCount('comments')->with('comments.user')->orderBy('id')->paginate(10);
         return view('admin_users', compact('users'));
     }
 

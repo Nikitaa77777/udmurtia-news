@@ -24,7 +24,7 @@
     </ul>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <p class="text-muted mb-0">Всего: {{ $categories->count() }}</p>
+        <p class="text-muted mb-0">Всего: {{ $categories->total() }}</p>
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCategoryModal">
             + Добавить категорию
         </button>
@@ -112,5 +112,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="d-flex justify-content-center mt-4">
+        {{ $categories->links('pagination::bootstrap-4') }}
     </div>
 @endsection
