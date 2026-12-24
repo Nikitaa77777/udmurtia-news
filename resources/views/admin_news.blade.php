@@ -29,7 +29,25 @@
             + Добавить новость
         </button>
     </div>
-
+    <form method="GET" action="{{ route('admin.news.index') }}" class="row g-2 mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" name="search" class="form-control"
+                       placeholder="Поиск по названию" value="{{ $search ?? '' }}">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-search"></i>
+                </button>
+                @if(!empty($search))
+                    <a href="{{ route('admin.news.index') }}" class="btn btn-outline-secondary">✕</a>
+                @endif
+            </div>
+        </div>
+        @if(!empty($search))
+            <div class="col-md-6 d-flex align-items-center">
+                <span class="text-muted">Найдено: {{ $news->total() }}</span>
+            </div>
+        @endif
+    </form>
     <div class="card shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -148,7 +166,13 @@
                     </div>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">Новостей пока нет.</td>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            @if(!empty($search))
+                                По запросу "{{ $search }}" новостей не найдено.
+                            @else
+                                Новостей пока нет.
+                            @endif
+                        </td>
                     </tr>
                 @endforelse
                 </tbody>

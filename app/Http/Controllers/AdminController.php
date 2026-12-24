@@ -20,12 +20,20 @@ class AdminController extends Controller
         return view('admin', compact('totalNews', 'publishedNews', 'draftNews'));
     }
 
-    public function news()
+    public function news(Request $request)
     {
-        $news = News::with('category', 'district', 'user')->orderBy('id', 'desc')->paginate(10);
+        $query = News::with('category', 'district', 'user')->orderBy('id', 'desc');
+
+        $search = $request->input('search');
+        if ($search) {
+            $query->where('title', 'like', '%' . $search . '%');
+        }
+
+        $news = $query->paginate(10)->withQueryString();
         $categories = Category::all();
         $districts = District::all();
-        return view('admin_news', compact('news', 'categories', 'districts'));
+
+        return view('admin_news', compact('news', 'categories', 'districts', 'search'));
     }
 
     public function storeNews(Request $request)
