@@ -49,6 +49,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/users/{id}', [AdminController::class, 'destroyUser'])->name('users.destroy');
     Route::delete('/comment/{id}', [AdminController::class, 'destroyComment'])->name('comment.destroy');
     Route::put('/users/{id}', [AdminController::class, 'updateUser'])->name('users.update');
+    Route::get('/moderate', [AdminController::class, 'moderateComments'])->name('moderate.index');
+    Route::post('/comment/{id}/approve', [AdminController::class, 'approveComment'])->name('comment.approve');
+    Route::delete('/comment/{id}/reject', [AdminController::class, 'rejectComment'])->name('comment.reject');
 });
 // Личный кабинет
 Route::middleware('auth')->prefix('lk')->name('lk.')->group(function () {

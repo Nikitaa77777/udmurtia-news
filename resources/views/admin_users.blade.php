@@ -18,6 +18,9 @@
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">Пользователи</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.moderate.*') ? 'active' : '' }}" href="{{ route('admin.moderate.index') }}">Модерация комментариев</a>
+        </li>
     </ul>
 
     @if(session('success'))

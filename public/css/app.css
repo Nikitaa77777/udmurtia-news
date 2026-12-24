@@ -21,3 +21,21 @@
     margin-top: auto;
     align-self: flex-start;
 }
+
+.page-link {
+    color: #e31e24;
+    border-color: #dee2e6;
+}
+.page-link:hover {
+    background: #e31e24;
+    color: #fff;
+    border-color: #e31e24;
+}
+.page-item.active .page-link {
+    background: #e31e24;
+    border-color: #e31e24;
+    color: #fff;
+}
+.page-item.disabled .page-link {
+    color: #adb5bd;
+}

@@ -11,8 +11,12 @@ class NewsInteractionController extends Controller
 {
     public function show($id)
     {
-        $news = News::with('category', 'district', 'user', 'comments.user')->findOrFail($id);
+        $news = News::with(['category', 'district', 'user', 'comments' => function($query) {
+            $query->where('is_approved', true)->orderBy('created_at', 'desc');
+        }, 'comments.user'])->findOrFail($id);
+
         $news->increment('views');
+
         $isLiked = false;
         if (auth()->check()) {
             $isLiked = Like::where('user_id', auth()->id())
@@ -41,16 +45,17 @@ class NewsInteractionController extends Controller
     public function addComment(Request $request, $id)
     {
         $request->validate([
-            'text' => 'required|string|min:2|max:1000',
+            'text' => 'required|string|min:2|max:500',
         ]);
 
         Comment::create([
-            'user_id' => auth()->id(),
-            'news_id' => $id,
-            'text'    => $request->text,
+            'user_id'     => auth()->id(),
+            'news_id'     => $id,
+            'text'        => $request->text,
+            'is_approved' => false,
         ]);
 
-        return back()->with('success', 'Комментарий оставлен');
+        return back()->with('success', 'Комментарий отправлен на модерацию');
     }
     public function deleteComment($id)
     {

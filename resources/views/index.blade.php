@@ -69,7 +69,7 @@
         </div>
 
         <div class="col-md-4 d-flex align-items-center gap-2">
-            <button type="submit" class="btn btn-primary">Применить</button>
+            <button type="submit" class="btn btn-danger">Применить</button>
             @if(request()->hasAny(['category_id', 'sort']))
                 <a href="{{ url('/') }}" class="btn btn-outline-dark">Сбросить</a>
             @endif
@@ -91,9 +91,12 @@
                         <img src="{{ asset('public/img/' . $item->image) }}" class="card-img-top" alt="{{ $item->title }}">
                     @endif
                     <div class="card-body">
+                        @if($item->district)
+                            <p class="text-muted small mb-1">Район: {{ $item->district->name }}</p>
+                        @endif
                         <h5 class="card-title">{{ $item->title }}</h5>
-                        <p class="card-text">{{ Str::limit($item->text, 100) }}</p>
-                        <a href="{{ url('/news/' . $item->id) }}" class="btn btn-primary">Читать далее</a>
+                            <p class="card-text" style="text-align: justify;">{{ Str::limit($item->text, 100) }}</p>
+                            <a href="{{ url('/news/' . $item->id) }}" class="btn btn-danger">Читать далее</a>
                     </div>
                 </div>
             </div>

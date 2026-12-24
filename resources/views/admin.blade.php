@@ -29,5 +29,6 @@
         <a href="{{ route('admin.news.index') }}" class="btn btn-primary me-2">Все новости</a>
         <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-dark me-2">Категории</a>
         <a href="{{ route('admin.users.index') }}" class="btn btn-outline-dark">Пользователи</a>
+        <a href="{{ route('admin.moderate.index') }}" class="btn btn-outline-dark me-2">Модерация комментариев</a>
     </div>
 @endsection

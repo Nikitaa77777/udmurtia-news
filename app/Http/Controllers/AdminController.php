@@ -114,7 +114,7 @@ class AdminController extends Controller
     {
         $request->validate(['name' => 'required|string|max:100|unique:categories,name']);
         Category::create(['name' => $request->name]);
-        return back()->with('success', 'Категория добавлена!');
+        return back()->with('success', 'Категория добавлена');
     }
 
     public function updateCategory(Request $request, $id)
@@ -123,13 +123,13 @@ class AdminController extends Controller
         $request->validate(['name' => 'required|string|max:100']);
         $cat->name = $request->name;
         $cat->save();
-        return back()->with('success', 'Категория обновлена!');
+        return back()->with('success', 'Категория обновлена');
     }
 
     public function destroyCategory($id)
     {
         Category::findOrFail($id)->delete();
-        return back()->with('success', 'Категория удалена.');
+        return back()->with('success', 'Категория удалена');
     }
 
     public function users()
@@ -141,16 +141,16 @@ class AdminController extends Controller
     public function destroyUser($id)
     {
         if ($id == auth()->id()) {
-            return back()->with('error', 'Себя удалить нельзя.');
+            return back()->with('error', 'Себя удалить нельзя');
         }
         User::findOrFail($id)->delete();
-        return back()->with('success', 'Пользователь удалён.');
+        return back()->with('success', 'Пользователь удалён');
     }
 
     public function destroyComment($id)
     {
         Comment::findOrFail($id)->delete();
-        return back()->with('success', 'Комментарий удалён.');
+        return back()->with('success', 'Комментарий удалён');
     }
 
     public function updateUser(Request $request, $id)
@@ -171,6 +171,30 @@ class AdminController extends Controller
         $user->is_admin = $request->has('is_admin') ? true : false;
         $user->save();
 
-        return back()->with('success', 'Пользователь обновлён!');
+        return back()->with('success', 'Пользователь обновлён');
+    }
+    public function moderateComments()
+    {
+        $comments = Comment::with('user', 'news')
+            ->where('is_approved', false)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin_moderate', compact('comments'));
+    }
+
+    public function approveComment($id)
+    {
+        $comment = Comment::findOrFail($id);
+        $comment->is_approved = true;
+        $comment->save();
+
+        return back()->with('success');
+    }
+
+    public function rejectComment($id)
+    {
+        Comment::findOrFail($id)->delete();
+        return back()->with('success');
     }
 }

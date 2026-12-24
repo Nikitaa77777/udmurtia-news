@@ -10,6 +10,8 @@
 
     <!-- Scripts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ asset('public/css/app.css') }}" rel="stylesheet">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -78,16 +80,18 @@
                     <li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">О нас</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ url('/contacts') }}">Контакты</a></li>
                 </ul>
-
                 <form method="GET" action="{{ url('/') }}" class="d-flex me-3">
-                    <input type="text" name="search" class="form-control form-control-sm me-2"
-                           placeholder="Поиск новостей..." value="{{ request('search') }}">
-                    <button type="submit" class="btn btn-sm btn-outline-light">Найти</button>
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="search" class="form-control"
+                               placeholder="Поиск новостей..." value="{{ request('search') }}">
+                        <button class="btn btn-outline-light" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
                     @if(request('search'))
                         <a href="{{ url('/') }}" class="btn btn-sm btn-outline-danger ms-2">Убрать</a>
                     @endif
                 </form>
-
                 <!-- Right Side Of Navbar -->
                 <ul class="navbar-nav ms-auto">
                     <!-- Authentication Links -->

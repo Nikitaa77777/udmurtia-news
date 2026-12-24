@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Comment extends Model
 {
-    protected $fillable = ['user_id', 'news_id', 'text'];
+    protected $fillable = ['user_id', 'news_id', 'text', 'is_approved'];
 
     public function user()
     {

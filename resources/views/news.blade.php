@@ -51,9 +51,9 @@
                 </div>
             @endif
 
-            <div class="card-text mb-4" style="font-size: 1.1rem; line-height: 1.8;">
-                {!! nl2br(e($news->text)) !!}
-            </div>
+                <div class="card-text mb-4" style="font-size: 1.1rem; line-height: 1.8; text-align: justify;">
+                    {!! nl2br(e($news->text)) !!}
+                </div>
 
             <div class="d-flex align-items-center mb-4">
                 @auth
