@@ -79,6 +79,15 @@
                     <li class="nav-item"><a class="nav-link" href="{{ url('/contacts') }}">Контакты</a></li>
                 </ul>
 
+                <form method="GET" action="{{ url('/') }}" class="d-flex me-3">
+                    <input type="text" name="search" class="form-control form-control-sm me-2"
+                           placeholder="Поиск новостей..." value="{{ request('search') }}">
+                    <button type="submit" class="btn btn-sm btn-outline-light">Найти</button>
+                    @if(request('search'))
+                        <a href="{{ url('/') }}" class="btn btn-sm btn-outline-danger ms-2">Убрать</a>
+                    @endif
+                </form>
+
                 <!-- Right Side Of Navbar -->
                 <ul class="navbar-nav ms-auto">
                     <!-- Authentication Links -->

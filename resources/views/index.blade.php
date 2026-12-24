@@ -75,7 +75,14 @@
             @endif
         </div>
     </form>
-
+    @if(isset($search) && $search)
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <div>
+                <span class="text-muted ms-2">Найдено: {{ $news->total() }}</span>
+            </div>
+            <a href="{{ url('/') }}" class="btn btn-sm btn-outline-secondary">Сбросить поиск</a>
+        </div>
+    @endif
     <div class="row">
         @forelse($news as $item)
             <div class="col-md-4 mb-4">
@@ -92,7 +99,13 @@
             </div>
         @empty
             <div class="col-12">
-                <p class="text-muted">По этой категории новостей пока нет.</p>
+                <div class="alert alert-warning text-center">
+                    @if(isset($search) && $search)
+                        По запросу "{{ $search }}" ничего не найдено. Попробуйте изменить запрос.
+                    @else
+                        Новостей пока нет.
+                    @endif
+                </div>
             </div>
         @endforelse
     </div>
